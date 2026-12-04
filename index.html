@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Clienti Maps</title>
+</head>
+<body style="font-family:sans-serif; padding:20px;">
+  <div id="data">Caricamento data...</div>
+  <div id="ora" style="font-size:2rem; font-weight:bold; margin:10px 0;">00:00:00</div>
+  <button type="button" onclick="document.getElementById('esito').textContent='Pulsante funzionante!'">Test Pulsante</button>
+  <p id="esito"></p>
+  <script>
+    function aggiorna() {
+      var adesso = new Date();
+      document.getElementById("data").textContent = adesso.toLocaleDateString("it-IT");
+      document.getElementById("ora").textContent = adesso.toLocaleTimeString("it-IT", { hour12: false });
+    }
+    aggiorna();
+    setInterval(aggiorna, 1000);
+  </script>
+</body>
+</html>
