@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Clienti Maps" />
+  <title>Clienti Maps Pro</title>
+  <link id="dynamicManifest" rel="manifest" href="" />
+  <link id="dynamicIcon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --soft: #e2e8f0;
+      --danger: #dc2626;
+      --warn: #d97706;
+    }
+    body.theme-green { --primary: #15803d; --primary-dark: #14532d; --accent: #0284c7; }
+    body.theme-orange { --primary: #c2410c; --primary-dark: #7c2d12; --accent: #15803d; }
+    body.theme-purple { --primary: #6d28d9; --primary-dark: #4c1d95; --accent: #059669; }
+    body.theme-dark {
+      --primary: #2563eb; --primary-dark: #1d4ed8; --accent: #22c55e;
+      --bg: #0b1120; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --border: #334155; --soft: #334155;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; transition: background 0.2s, color 0.2s; }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    header h1 { margin: 0; font-size: 1.12rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .h-btn {
+      background: rgba(255,255,255,0.18); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px; padding: 8px 11px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .h-btn.mic-btn { background: #ef4444; border-color: #fca5a5; padding: 8px 13px; font-size: 0.9rem; }
+    .h-btn.mic-btn.listening { background: #dc2626; box-shadow: 0 0 0 4px rgba(239,68,68,0.38); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    .voice-bar {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.88rem; position: sticky; top: 60px; z-index: 20;
+    }
+    .voice-bar.show { display: flex; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Orologio Live */
+    .clock-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .clock-date { font-size: 0.86rem; font-weight: 700; color: var(--muted); text-transform: capitalize; }
+    .clock-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.25rem; font-weight: 900; color: var(--primary); }
+
+    /* Banner Installazione */
+    .install-banner {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      border-radius: 14px; padding: 13px 14px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    }
+    .install-banner strong { display: block; font-size: 0.94rem; }
+    .install-banner span { font-size: 0.8rem; opacity: 0.88; display: block; }
+    .btn-install { background: #22c55e; color: #052e16; border-radius: 10px; padding: 9px 13px; font-weight: 800; font-size: 0.84rem; white-space: nowrap; }
+
+    /* Hero Home */
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; text-align: center; box-shadow: 0 3px 12px rgba(0,0,0,0.06); margin-bottom: 14px;
+    }
+    .hero-sub { font-size: 0.8rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-num { font-size: 2.5rem; font-weight: 900; color: var(--primary); line-height: 1.1; margin: 5px 0; }
+    .hero-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+
+    /* Diario Guida */
+    .drive-card {
+      background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--accent);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .drive-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; text-align: center; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; }
+    .stat-box strong { display: block; font-size: 1.08rem; font-weight: 900; color: var(--primary); }
+    .stat-box span { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .active-trip-box { background: #dcfce7; border: 1px solid #16a34a; color: #14532d; border-radius: 12px; padding: 11px; margin-bottom: 10px; font-size: 0.88rem; }
+    body.theme-dark .active-trip-box { background: #064e3b; border-color: #10b981; color: #ecfdf5; }
+
+    .alert-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; display: none; }
+    .alert-banner.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .alert-banner strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
+
+    /* Card Vocale */
+    .voice-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .voice-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .voice-card strong { display: block; font-size: 1.04rem; margin-bottom: 3px; }
+    .voice-card span { font-size: 0.84rem; opacity: 0.92; display: block; }
+    .btn-voice-big { background: #fff; color: var(--primary-dark); border: none; border-radius: 12px; padding: 12px 16px; font-size: 0.94rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+
+    /* Griglia Azioni */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 440px) { .grid-2 { grid-template-columns: 1fr; } }
+    .tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+      text-align: left; color: var(--text); cursor: pointer; box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+    }
+    .tile.primary-tile { background: var(--primary); color: #fff; border-color: transparent; }
+    .tile strong { font-size: 1rem; font-weight: 800; }
+    .tile small { font-size: 0.82rem; color: var(--muted); line-height: 1.3; }
+    .tile.primary-tile small { color: rgba(255,255,255,0.9); }
+
+    /* Ricerca e Filtri Provincia */
+    .search-box {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 0.96rem; background: var(--card); color: var(--text); margin-bottom: 10px;
+    }
+    .prov-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .prov-chip {
+      background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 13px; font-size: 0.84rem; font-weight: 700; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .prov-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .prov-group-title {
+      margin: 14px 0 8px; padding: 7px 11px; background: var(--soft); border-left: 4px solid var(--primary);
+      border-radius: 6px; font-size: 0.88rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Card Standard */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-size: 1.06rem; font-weight: 800; margin: 0; }
+    .badge { background: var(--soft); color: var(--text); font-size: 0.76rem; font-weight: 800; padding: 4px 8px; border-radius: 7px; white-space: nowrap; }
+    .badge-fav { background: #fef3c7; color: #92400e; }
+    .badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .badge-exp { background: #fee2e2; color: #b91c1c; border: 1px solid #ef4444; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .card-meta { font-size: 0.9rem; color: var(--muted); white-space: pre-line; line-height: 1.44; margin-bottom: 10px; }
+    .fiscal-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem; font-weight: 700; color: var(--text); margin-bottom: 8px; cursor: pointer;
+    }
+    .card-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { border: none; border-radius: 10px; padding: 10px 13px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .btn-nav { background: var(--accent); color: #fff; flex: 2; }
+    .btn-call { background: #0284c7; color: #fff; flex: 1; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 10px 13px; font-size: 0.9rem; font-weight: 700; }
+    .btn-wa { background: #16a34a; color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 10px 13px; font-size: 0.9rem; font-weight: 700; }
+    .btn-main { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--soft); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-full { width: 100%; }
+
+    .pin-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.25rem; font-weight: 900;
+      letter-spacing: 0.14em; background: var(--bg); border: 1px dashed var(--primary); color: var(--primary);
+      padding: 8px 12px; border-radius: 10px; display: inline-block; margin: 4px 0 8px; cursor: pointer;
+    }
+    .route-step { border-left: 3px solid var(--primary); padding: 6px 0 10px 12px; margin-left: 6px; position: relative; }
+    .route-step::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); position: absolute; left: -6.5px; top: 10px; }
+
+    /* Modali */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.72); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 40; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 18px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; }
+    .modal h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-top: 10px; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.96rem; background: var(--bg); color: var(--text); }
+    .preview-img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; border: 1px solid var(--border); }
+    .status-msg { font-size: 0.84rem; color: var(--accent); font-weight: 600; min-height: 18px; margin-top: 6px; }
+    .empty { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 16px; text-align: center; color: var(--muted); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; z-index: 60; display: none; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    }
+    .toast.show { display: block; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px; z-index: 25; box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    }
+    .nav-item {
+      background: transparent; color: var(--muted); border-radius: 10px; padding: 6px 2px;
+      font-size: 0.72rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-item.active { color: var(--primary); background: var(--soft); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <h1 id="topTitle">Clienti Maps</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="h-btn mic-btn" id="hdrMicBtn" onclick="startVoice()">VOCE</button>
+      <button type="button" class="h-btn" onclick="openView('settings')">Impostazioni</button>
+    </div>
+  </header>
+
+  <div id="voiceBar" class="voice-bar">
+    <span id="voiceStatus">Ascolto attivo... di' ad esempio "Portami a casa di Nik"</span>
+    <button type="button" class="btn-soft" style="padding:5px 9px; font-size:0.78rem;" onclick="stopVoiceUI()">Chiudi</button>
+  </div>
+
+  <main class="container">
+    <!-- BARRA DATA E ORA LIVE -->
+    <div class="clock-bar">
+      <div>
+        <div class="clock-date" id="liveDateText">Caricamento data...</div>
+        <div style="font-size:0.76rem; color:var(--muted);" id="todayDriveMini">Guida oggi: 0h 00m • 0 tappe</div>
+      </div>
+      <div class="clock-time" id="liveTimeText">00:00:00</div>
+    </div>
+
+    <!-- BANNER INSTALLAZIONE APP -->
+    <div id="installBanner" class="install-banner">
+      <div>
+        <strong>Installa Clienti Maps sul Telefono</strong>
+        <span id="installHintText">Aggiungi l'icona sulla Home per aprirla a schermo intero</span>
+      </div>
+      <button type="button" class="btn-install" id="btnInstallApp" onclick="triggerInstallApp()">Installa App</button>
+    </div>
+
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div id="fuelExpiryBanner" class="alert-banner" onclick="openView('fuel')" style="cursor:pointer;"></div>
+
+      <div class="drive-card">
+        <div class="card-head" style="margin-bottom:4px;">
+          <h3 class="card-title" style="font-size:1rem;">Diario di Guida & Tragitto Oggi</h3>
+          <button type="button" class="btn-soft" style="padding:5px 9px; font-size:0.78rem;" onclick="openView('trips')">Apri Registro</button>
+        </div>
+        <div id="activeTripBanner"></div>
+        <div class="drive-stats">
+          <div class="stat-box"><strong id="statTodayHours">0h 00m</strong><span>Ore Guida Oggi</span></div>
+          <div class="stat-box"><strong id="statTodayStops">0</strong><span>Tappe / Visite</span></div>
+          <div class="stat-box"><strong id="statTodayKm">0 km</strong><span>Km Stimati</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-nav" id="btnQuickTripToggle" onclick="toggleManualTrip()">Avvia Guida Manuale</button>
+          <button type="button" class="btn-soft" onclick="openView('trips')">Vedi Tragitto</button>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-sub">Schermata Home • Clienti Maps</div>
+        <div class="hero-num" id="homeTotal">0</div>
+        <div class="hero-desc" id="homeSummary">Clienti salvati • 0 carte carburante</div>
+        <input id="homeSearch" class="search-box" type="search" placeholder="Cerca cliente, provincia, P.IVA/CF, telefono o targa..." oninput="quickSearchGo()" style="margin-bottom:0;" />
+      </div>
+
+      <div class="voice-card">
+        <div class="voice-card-top">
+          <div>
+            <strong>Comando Vocale Navigazione</strong>
+            <span>Di': "Portami a casa di Nik" oppure il nome del cliente</span>
+          </div>
+          <button type="button" class="btn-voice-big" id="bigMicBtn" onclick="startVoice()">Parla ora</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="tile primary-tile" onclick="openClientModal()">
+          <strong>+ Nuovo Cliente</strong>
+          <small>Nome, telefono, P.IVA/CF, indirizzo, GPS, provincia e foto</small>
+        </button>
+        <button type="button" class="tile" onclick="openView('clients')">
+          <strong>Rubrica Clienti</strong>
+          <small>Elenco diviso per provincia, chiamata e Maps diretto</small>
+        </button>
+        <button type="button" class="tile" onclick="openView('trips')">
+          <strong>Tragitto & Ore Guida</strong>
+          <small>Cronologia percorsi giornalieri, orari partenza/arrivo e km</small>
+        </button>
+        <button type="button" class="tile" onclick="openView('fuel')">
+          <strong>Carte Carburante & PIN</strong>
+          <small>PIN, scadenze, targa auto e avvisi scadenza</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- RUBRICA CLIENTI -->
+    <section id="view-clients" class="view">
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button type="button" class="btn-main" style="flex:1;" onclick="openClientModal()">+ Nuovo Cliente</button>
+        <button type="button" class="btn-soft" onclick="startVoice()">Comando Vocale</button>
+      </div>
+      <input id="clientSearch" class="search-box" type="search" placeholder="Cerca nome, indirizzo, provincia, P.IVA/CF o telefono..." oninput="renderClients()" />
+      <div id="provFilterBar" class="prov-bar"></div>
+      <div id="clientsList"></div>
+    </section>
+
+    <!-- TRAGITTO & ORE GUIDA -->
+    <section id="view-trips" class="view">
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">Registro Tragitti & Ore di Guida</h3>
+          <span class="badge" id="tripsDayBadge">Oggi</span>
+        </div>
+        <div id="tripsActiveBox"></div>
+        <div class="drive-stats">
+          <div class="stat-box"><strong id="regHours">0h 00m</strong><span>Totale Guida</span></div>
+          <div class="stat-box"><strong id="regTri
