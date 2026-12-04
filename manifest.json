@@ -1,0 +1,17 @@
+{
+  "name": "Clienti Maps Pro",
+  "short_name": "Clienti Maps",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjE3MmEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik0yNTYgOTZjLTY2LjMgMC0xMjAgNTMuNy0xMjAgMTIwIDAgOTAgMTIwIDIwMCAxMjAgMjAwczEyMC0xMTAgMTIwLTIwMGMwLTY2LjMtNTMuNy0xMjAtMTIwLTEyMHptMCAxNjRjLTI0LjMgMC00NC0xOS43LTQ0LTQ0czE5LjctNDQgNDQtNDQgNDQgMTkuNyA0NCA0NC0xOS43IDQ0LTQ0IDQ0eiIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjIxNiIgcj0iMjAiIGZpbGw9IiMxNmEzNGEiLz4KPC9zdmc+",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
